@@ -1,0 +1,117 @@
+aswini@DESKTOP-H4A8FGN:~$ ll
+total 40
+drwxr-x--- 5 aswini aswini 4096 Oct 25 13:20 ./
+drwxr-xr-x 3 root   root   4096 Oct 18 04:33 ../
+-rw------- 1 aswini aswini 1000 Dec 17 14:30 .bash_history
+-rw-r--r-- 1 aswini aswini  220 Oct 18 04:33 .bash_logout
+-rw-r--r-- 1 aswini aswini 3771 Oct 18 04:33 .bashrc
+drwx------ 2 aswini aswini 4096 Oct 18 04:34 .cache/
+drwxr-xr-x 3 aswini aswini 4096 Oct 25 13:20 .local/
+-rw-rw-r-- 1 aswini aswini    0 Dec 23 14:04 .motd_shown
+-rw-r--r-- 1 aswini aswini  807 Oct 18 04:33 .profile
+-rw-r--r-- 1 aswini aswini    0 Oct 18 04:35 .sudo_as_admin_successful
+-rw-r--r-- 1 aswini aswini 1933 Oct 18 04:39 .wsl-config
+drwxr-xr-x 2 aswini aswini 4096 Nov  5 09:40 scripting/
+aswini@DESKTOP-H4A8FGN:~$ mkdir devops-scripts
+aswini@DESKTOP-H4A8FGN:~$ cd devops-scripts
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ touch script1.sh script2.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ echo -e "#!/bin/bash\necho Hello from Script 1" > script1.sh
+echo -e "#!/bin/bash\necho Hello from Script 2" > script2.sh
+-bash: !/bin/bash\necho: event not found
+-bash: !/bin/bash\necho: event not found
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ ls
+script1.sh  script2.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ echo -e "#!/bin/bash\necho Hello from Script 1" > script1.sh
+-bash: !/bin/bash\necho: event not found
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ echo '#!/bin/bash
+echo Hello from Script 1' > script1.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ echo '#!/bin/bash
+echo Hello from Script 2' > script2.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ chmod +x *.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ ll
+total 16
+drwxr-xr-x 2 aswini aswini 4096 Dec 23 14:04 ./
+drwxr-x--- 6 aswini aswini 4096 Dec 23 14:04 ../
+-rwxr-xr-x 1 aswini aswini   37 Dec 23 14:08 script1.sh*
+-rwxr-xr-x 1 aswini aswini   37 Dec 23 14:08 script2.sh*
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint:   git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint:   git branch -m <name>
+Initialized empty Git repository in /home/aswini/devops-scripts/.git/
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        script1.sh
+        script2.sh
+
+nothing added to commit but untracked files present (use "git add" to track)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git add .
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git commit -m "Initial commit with shell scripts"
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <aswini@DESKTOP-H4A8FGN.localdomain>) not allowed
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git config --global user.name "Aswini Baskar"
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git config --global user.email "your_github_aswini.raji1998@gmail.com"
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git config --global --list
+user.name=Aswini Baskar
+user.email=your_github_aswini.raji1998@gmail.com
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git config --global user.email "aswini.raji1998@gmail.com"
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git config --global --list
+user.name=Aswini Baskar
+user.email=aswini.raji1998@gmail.com
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git commit -m "Initial commit with shell scripts"
+[master (root-commit) 86ecba5] Initial commit with shell scripts
+ 2 files changed, 4 insertions(+)
+ create mode 100755 script1.sh
+ create mode 100755 script2.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git branch -M main
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git remote add origin https://github.com/Aswini Baskar/devops-scripts.git
+usage: git remote add [<options>] <name> <url>
+
+    -f, --[no-]fetch      fetch the remote branches
+    --[no-]tags           import all tags and associated objects when fetching
+                          or do not fetch any tag at all (--no-tags)
+    -t, --[no-]track <branch>
+                          branch(es) to track
+    -m, --[no-]master <branch>
+                          master branch
+    --[no-]mirror[=(push|fetch)]
+                          set up remote as a mirror to push to or fetch from
+
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git remote add origin https://github.com/aswinibaskar/devops-scripts.git
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git remote -v
+origin  https://github.com/aswinibaskar/devops-scripts.git (fetch)
+origin  https://github.com/aswinibaskar/devops-scripts.git (push)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git push -u origin main
+Username for 'https://github.com': aswinibaskar
+Password for 'https://aswinibaskar@github.com':
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/aswinibaskar/devops-scripts.git/'
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git push -u origin main
+Username for 'https://github.com': aswinibaskar
+Password for 'https://aswinibaskar@github.com':
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/aswinibaskar/devops-scripts.git/'
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$

@@ -1,0 +1,149 @@
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git push -u origin main
+Username for 'https://github.com': aswinibaskar
+Password for 'https://aswinibaskar@github.com':
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/aswinibaskar/devops-scripts.git/'
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git push -u origin main
+Username for 'https://github.com': aswinibaskar
+Password for 'https://aswinibaskar@github.com':
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (4/4), 344 bytes | 172.00 KiB/s, done.
+Total 4 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/aswinibaskar/devops-scripts.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git checkout -b feature-branch
+Switched to a new branch 'feature-branch'
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ echo "echo Feature branch change" >> script1.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git add script1.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git commit -m "Feature branch update"
+[feature-branch 4fc9e61] Feature branch update
+ 1 file changed, 1 insertion(+)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git merge feature-branch
+Updating 86ecba5..4fc9e61
+Fast-forward
+ script1.sh | 1 +
+ 1 file changed, 1 insertion(+)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git merge feature-branch
+Already up to date.
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ echo "echo Rebase change" >> script2.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git add script2.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git commit -m "Rebase branch update"
+[main 75e20c4] Rebase branch update
+ 1 file changed, 1 insertion(+)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git checkout main
+Already on 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git pull origin main
+From https://github.com/aswinibaskar/devops-scripts
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git checkout rebase-branch
+error: pathspec 'rebase-branch' did not match any file(s) known to git
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git branch
+  feature-branch
+* main
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git checkout -b rebase-branch
+Switched to a new branch 'rebase-branch'
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ Creates rebase-branch
+Creates: command not found
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git branch
+  feature-branch
+  main
+* rebase-branch
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ echo "echo Rebase change" >> script2.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git add script2.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git commit -m "Rebase branch update"
+[rebase-branch b97db49] Rebase branch update
+ 1 file changed, 1 insertion(+)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git checkout main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git pull origin main
+From https://github.com/aswinibaskar/devops-scripts
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git checkout rebase-branch
+Switched to branch 'rebase-branch'
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git rebase main
+Current branch rebase-branch is up to date.
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git checkout main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git merge rebase-branch
+Updating 75e20c4..b97db49
+Fast-forward
+ script2.sh | 1 +
+ 1 file changed, 1 insertion(+)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git checkout -b rebase-branch
+fatal: a branch named 'rebase-branch' already exists
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ echo "Temporary work" >> script1.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   script1.sh
+
+no changes added to commit (use "git add" and/or "git commit -a")
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git stash
+Saved working directory and index state WIP on main: b97db49 Rebase branch update
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git stash list
+stash@{0}: WIP on main: b97db49 Rebase branch update
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git stash apply
+On branch main
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   script1.sh
+
+no changes added to commit (use "git add" and/or "git commit -a")
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git stash pop
+error: Your local changes to the following files would be overwritten by merge:
+        script1.sh
+Please commit your changes or stash them before you merge.
+Aborting
+On branch main
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   script1.sh
+
+no changes added to commit (use "git add" and/or "git commit -a")
+The stash entry is kept in case you need it again.
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git add script1.sh
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git commit -m "Apply stashed changes to script1"
+[main 751e979] Apply stashed changes to script1
+ 1 file changed, 1 insertion(+)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git stash drop
+Dropped refs/stash@{0} (f53f21a48c7609f7a6b8f9c74efaafee63b24753)
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git stash list
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git stash
+No local changes to save
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git stash apply
+No stash entries found.
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 4 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+aswini@DESKTOP-H4A8FGN:~/devops-scripts$
